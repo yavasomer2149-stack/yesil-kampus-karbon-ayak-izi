@@ -31,3 +31,15 @@ Microsoft Edge yüklü bir Windows bilgisayarda `npm test` ayrı bir test sunucu
 ## Kaynaklar
 
 [Lucide ikon lisansı](LICENSE-lucide.txt) ve [Manrope yazı tipi lisansı](LICENSE-manrope.txt).
+
+## Vercel ve Supabase
+
+Vercel için proje kök dizinini seçin ve Framework Preset değerini Other olarak bırakın. Derleme ve yönlendirmeler vercel.json içinde tanımlıdır. Yalnızca public dizinine kopyalanan arayüz dosyaları statik olarak servis edilir.
+
+- Vercel Production ortamına SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY ekleyin. Anahtarı tarayıcı koduna veya Git deposuna yazmayın.
+- Supabase Auth bölümünde e-posta girişini etkinleştirin. Site URL ve izin verilen yönlendirmelere uygulamanın HTTPS adresini ekleyin.
+- İlk doğrulanmış oturum özel yesil-kampus-private-v1 Storage alanını oluşturur. Bu alanı herkese açmayın. Ayrı bir Supabase projesi kullanın.
+- Yönetici görünümü için isteğe bağlı YK_ADMIN_TOKEN tanımlayın. Tanımlanmazsa bulut yönetici erişimi kapalıdır. Yönetici bağlantısında adresin sonuna # ve ardından özel anahtarı ekleyin. Bağlantıyı paylaşmayın.
+- Ortam değişikliklerinden sonra yeniden dağıtın. Yerel kullanıcılar buluta aktarılmaz. Oturum süresi Supabase erişim belirtecine bağlıdır.
+
+Bu prototip küçük denemeler için tasarlanmıştır. Kampüs özetinde kayıtlı profil dosyaları taranır. Geniş katılımlı kullanım öncesinde toplulaştırılmış veritabanı sorguları ve gizlilik eşikleri gerekir.

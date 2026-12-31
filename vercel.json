@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "node build.cjs",
+  "outputDirectory": "public",
+  "rewrites": [
+    {"source": "/account", "destination": "/api/account"},
+    {"source": "/api", "destination": "/api/stats"}
+  ]
+}

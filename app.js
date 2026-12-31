@@ -278,6 +278,7 @@ let credentials=null
 async function account(body){
  const r=await fetch(backend+'/account',body?{credentials:'include',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{credentials:'include'})
  const result=await r.json()
+ if(result.confirmEmail){auth();$('[role=alert]').textContent='E-postandaki doğrulama bağlantısını açtıktan sonra giriş yap.';return null}
  if(!r.ok){if(r.status===401)location.reload();throw Error(result.message)}
  return result.profile
 }
@@ -302,22 +303,24 @@ function auth(mode='login'){
  try{
  const legacy=link?JSON.parse(localStorage.green):undefined
  p=await account({...info,action:login?'login':'register',legacy,details:legacy})
+ if(!p)return
  if(link){localStorage.removeItem('green');localStorage.removeItem('greenSignedOut')}
- enter()
+ await enter()
  }catch(err){btn.disabled=false;$('[role=alert]').textContent=err.message}
  }
 }
-function enter(){
+async function enter(){
 period=offset=0;
  credentials=null
  localStorage.ykChange=crypto.randomUUID()
+ await sync()
  render()
 }
 async function saveSetup(){
  const btn=$('form .primary');btn.disabled=true
  try{
  p=await account({action:p?'edit':'register',...credentials,id:p?.id,details:draft})
- enter()
+ if(p)await enter()
  }catch(err){
  btn.disabled=false
  if(!p)auth('register')
@@ -332,9 +335,10 @@ async function logout(){
 }
 window.addEventListener('storage',e=>{if(!admin&&e.key==='ykChange')location.reload()})
 async function boot(){
+ if(location.hash.includes("access_token=")) {history.replaceState(null,"",location.pathname);token=""}
  await sync()
  if(!admin)p=await account()
  render()
 }
-boot().catch(()=>$('main').textContent='Yerel sunucuya bağlanılamadı. Sayfayı yenile.')
+boot().catch(()=>{auth();$('[role=alert]').textContent='Sunucuya bağlanılamadı. Lütfen tekrar dene.'})
 setInterval(async()=>{if(day()!==today)return location.reload();if(admin&&!page&&!$('select:focus')){await sync();if(!page)render(true)}},15000)

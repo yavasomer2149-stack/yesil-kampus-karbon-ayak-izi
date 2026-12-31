@@ -8,3 +8,5 @@ logolar/
 users.json
 data.json
 *.log
+public/
+.vercel/
