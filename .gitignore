@@ -1,0 +1,10 @@
+node_modules/
+.private/
+.env
+.env.*
+*.url
+*.png
+logolar/
+users.json
+data.json
+*.log
