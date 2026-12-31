@@ -3,6 +3,11 @@ module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store')
  const fail=(message,status=400)=>res.status(status).json({message})
  try{
+ if(req.method==='HEAD'){
+  if(!process.env.SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)return res.status(503).end()
+  const {error}=await client().storage.listBuckets({limit:1})
+  return res.status(error?502:204).end()
+ }
  if(req.method==='GET'){
   const user=await identify(req)
   return res.json({profile:user?await load(await storage(),user):null})
